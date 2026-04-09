@@ -52,17 +52,19 @@ CHATTERBOT = {
     'django_app_name': 'django_chatterbot',
     'logic_adapters': [
         'chatterbot.logic.BestMatch',
-        {
-            'import_path': 'chatterbot.logic.OpenAILogicAdapter',
-            'model': 'llama-3.3-70b-versatile',
-            'host': 'https://api.groq.com/openai/v1',
-            'api_key': os.environ.get('OPENAI_API_KEY'),
-        },
         'chatterbot.logic.TimeLogicAdapter',
         'chatterbot.logic.MathematicalEvaluation'
     ],
     'storage_adapter': 'chatterbot.storage.DjangoStorageAdapter'
 }
+
+if os.environ.get('OPENAI_API_KEY'):
+    CHATTERBOT['logic_adapters'].append({
+        'import_path': 'chatterbot.logic.OpenAILogicAdapter',
+        'model': 'llama-3.3-70b-versatile',
+        'host': 'https://api.groq.com/openai/v1',
+        'api_key': os.environ.get('OPENAI_API_KEY'),
+    })
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
